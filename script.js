@@ -1,0 +1,13 @@
+const students=[
+{name:'Aarav Sharma',email:'aarav.sharma@college.edu',roll:'CSE2026-001',dept:'CSE',year:'1st Year',status:'Active'},
+{name:'Ananya Verma',email:'ananya.verma@college.edu',roll:'CSE2025-014',dept:'CSE',year:'2nd Year',status:'Active'},
+{name:'Rohan Mehta',email:'rohan.mehta@college.edu',roll:'IT2024-008',dept:'IT',year:'3rd Year',status:'Active'},
+{name:'Priya Singh',email:'priya.singh@college.edu',roll:'ECE2025-021',dept:'ECE',year:'2nd Year',status:'Inactive'},
+{name:'Kabir Joshi',email:'kabir.joshi@college.edu',roll:'ME2023-005',dept:'ME',year:'4th Year',status:'Active'},
+{name:'Diya Kapoor',email:'diya.kapoor@college.edu',roll:'CE2024-017',dept:'CE',year:'3rd Year',status:'Active'}
+];
+const initials=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+function render(){const q=document.getElementById('search').value.toLowerCase(),d=document.getElementById('dept').value,s=document.getElementById('status').value;const list=students.filter(x=>(x.name+x.email+x.roll).toLowerCase().includes(q)&&(!d||x.dept===d)&&(!s||x.status===s));document.getElementById('rows').innerHTML=list.map(x=>`<tr><td><div class="person"><span class="person-avatar">${initials(x.name)}</span><span><b>${x.name}</b><small>${x.email}</small></span></div></td><td>${x.roll}</td><td>${x.dept}</td><td>${x.year}</td><td><span class="pill ${x.status}">${x.status}</span></td><td><button class="row-action" title="Demo action" onclick="alert('This is a front-end demo. Full record management is available in the ADO.NET application.')">···</button></td></tr>`).join('');document.getElementById('count').textContent=`Showing ${list.length} of ${students.length} demo students`;}
+function openModal(){document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));students.unshift(x);render();closeModal();e.target.reset();document.getElementById('total').textContent=248+students.length-6;document.getElementById('active').textContent=231+students.filter(a=>a.status==='Active').length-5;});
+function downloadCSV(){const head=['Name','Email','Roll Number','Department','Year','Status'];const rows=students.map(x=>[x.name,x.email,x.roll,x.dept,x.year,x.status]);const csv=[head,...rows].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='studenthub-demo.csv';a.click();URL.revokeObjectURL(a.href)}render();
